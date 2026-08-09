@@ -1,8 +1,12 @@
 import { ImagenResponsiva } from './ImagenResponsiva';
 import styles from './Cierre.module.css';
 
-// TODO: sustituir por el número de WhatsApp real antes de publicar.
-const ENLACE_WHATSAPP = '#';
+// wa.me es el enlace oficial de "click to chat" de WhatsApp: en móvil
+// abre la app directamente, en PC abre WhatsApp Web, sin necesidad de
+// detectar el dispositivo. Número en formato internacional, sin "+".
+const MENSAJE_WHATSAPP =
+  'Hola, he visto la web de Amares Complementos y me gustaría preguntar por...';
+const ENLACE_WHATSAPP = `https://wa.me/34679000358?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`;
 const ENLACE_INSTAGRAM = 'https://www.instagram.com/studio.amares/';
 
 export function Cierre() {
@@ -27,7 +31,12 @@ export function Cierre() {
           Respondemos por WhatsApp e Instagram.
         </p>
         <div className={styles.enlaces}>
-          <a className={styles.boton} href={ENLACE_WHATSAPP}>
+          <a
+            className={styles.boton}
+            href={ENLACE_WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Escribir por WhatsApp
           </a>
           <a
