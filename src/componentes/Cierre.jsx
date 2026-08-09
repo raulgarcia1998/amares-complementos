@@ -8,7 +8,7 @@ import styles from './Cierre.module.css';
 // detectar el dispositivo. Número en formato internacional, sin "+".
 const MENSAJE_WHATSAPP =
   'Hola, he visto la web de Amares Complementos y me gustaría preguntar por...';
-const ENLACE_WHATSAPP = `https://wa.me/34679000358?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`;
+const ENLACE_WHATSAPP = `https://wa.me/34608286898?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`;
 const ENLACE_INSTAGRAM = 'https://www.instagram.com/studio.amares/';
 
 export function Cierre() {
