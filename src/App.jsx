@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { Navegacion } from './componentes/Navegacion';
 import { Hero } from './componentes/Hero';
 import { FranjaOscura } from './componentes/FranjaOscura';
@@ -22,6 +23,7 @@ function App() {
         <Instagram />
       </main>
       <PieDePagina />
+      <Analytics />
     </>
   );
 }
