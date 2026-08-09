@@ -1,4 +1,6 @@
+import { track } from '@vercel/analytics/react';
 import { ImagenResponsiva } from './ImagenResponsiva';
+import { DialogoContacto } from './DialogoContacto';
 import styles from './Cierre.module.css';
 
 // wa.me es el enlace oficial de "click to chat" de WhatsApp: en móvil
@@ -36,6 +38,7 @@ export function Cierre() {
             href={ENLACE_WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track('whatsapp_click')}
           >
             Escribir por WhatsApp
           </a>
@@ -44,10 +47,12 @@ export function Cierre() {
             href={ENLACE_INSTAGRAM}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track('instagram_click', { origen: 'cierre' })}
           >
             Ver Instagram
           </a>
         </div>
+        <DialogoContacto triggerClassName={styles.enlaceTerciario} />
       </div>
     </section>
   );

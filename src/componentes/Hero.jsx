@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { track } from '@vercel/analytics/react';
 import { ImagenResponsiva } from './ImagenResponsiva';
 import { useLuzRasante } from '../hooks/useLuzRasante';
 import styles from './Hero.module.css';
@@ -18,7 +19,7 @@ export function Hero() {
           naturales, pensada para llevarse todos los días y para durar
           más de uno.
         </p>
-        <a className={styles.cta} href="#piezas">
+        <a className={styles.cta} href="#piezas" onClick={() => track('catalogo_cta_click')}>
           Ver el catálogo
         </a>
       </div>

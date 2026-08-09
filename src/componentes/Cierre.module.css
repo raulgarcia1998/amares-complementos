@@ -72,6 +72,27 @@
   text-transform: uppercase;
 }
 
+.enlaceTerciario {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--texto-sobre-claro-tenue);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  font-family: var(--fuente-datos);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.enlaceTerciario:hover,
+.enlaceTerciario:focus-visible {
+  color: var(--texto-sobre-claro);
+}
+
 @media (max-width: 780px) {
   .cierre {
     grid-template-columns: 1fr;

@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics/react';
 import { ImagenResponsiva } from './ImagenResponsiva';
 import styles from './FichaPieza.module.css';
 
@@ -6,7 +7,11 @@ export function FichaPieza({ pieza }) {
 
   return (
     <li className={`${styles.item} ${apaisada ? styles['item--apaisada'] : ''}`}>
-      <a className={styles.ficha} href="#hablar">
+      <a
+        className={styles.ficha}
+        href="#hablar"
+        onClick={() => track('pieza_click', { pieza: pieza.id })}
+      >
         <span className={styles.marcoFoto}>
           <ImagenResponsiva
             nombreBase={pieza.imagen}

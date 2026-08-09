@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics/react';
 import { TramaLuz } from './TramaLuz';
 import styles from './Instagram.module.css';
 
@@ -17,7 +18,12 @@ export function Instagram() {
     <section className={`${styles.instagram} seccion`} aria-labelledby="titulo-instagram">
       <p className="etiqueta">Síguenos</p>
       <h2 id="titulo-instagram" className={styles.titulo}>
-        <a href={PERFIL_INSTAGRAM} target="_blank" rel="noopener noreferrer">
+        <a
+          href={PERFIL_INSTAGRAM}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('instagram_click', { origen: 'titulo_seccion' })}
+        >
           @studio.amares
         </a>
       </h2>
@@ -32,7 +38,13 @@ export function Instagram() {
         ))}
       </ul>
       <p className={styles.nota}>Espacio reservado · próximamente, piezas reales de la cuenta</p>
-      <a className={styles.cta} href={PERFIL_INSTAGRAM} target="_blank" rel="noopener noreferrer">
+      <a
+        className={styles.cta}
+        href={PERFIL_INSTAGRAM}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => track('instagram_click', { origen: 'boton_perfil' })}
+      >
         Ver perfil completo
       </a>
     </section>
