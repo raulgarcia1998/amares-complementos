@@ -1,0 +1,93 @@
+.instagram {
+  background: var(--nacar);
+  color: var(--texto-sobre-claro);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo {
+  font-size: var(--tam-h2);
+  margin-block: 0.5rem 0.25rem;
+}
+
+.titulo a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.titulo a:hover,
+.titulo a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-underline-offset: 0.3em;
+}
+
+.entradilla {
+  color: var(--texto-sobre-claro-tenue);
+  margin-block-end: 2.5rem;
+}
+
+.rejilla {
+  width: 100%;
+  max-width: 46rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hueco {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radio);
+  border: 1px solid color-mix(in srgb, var(--oro) 35%, transparent);
+  background: color-mix(in srgb, var(--verde-vitrina) 92%, black);
+}
+
+.trama {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+}
+
+.nota {
+  margin-block-start: 1.25rem;
+  font-family: var(--fuente-datos);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-sobre-claro-tenue);
+}
+
+.cta {
+  margin-block-start: 1.5rem;
+  padding: 0.85rem 1.75rem;
+  border: 1px solid var(--verde-vitrina);
+  border-radius: var(--radio);
+  color: var(--texto-sobre-claro);
+  text-decoration: none;
+  font-family: var(--fuente-datos);
+  font-size: var(--tam-dato);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background-color: var(--verde-vitrina);
+  color: var(--nacar);
+}
+
+@media (max-width: 560px) {
+  .rejilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

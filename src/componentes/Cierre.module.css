@@ -1,0 +1,82 @@
+.cierre {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  background: var(--rosa-polvo);
+  color: var(--texto-sobre-claro);
+}
+
+.panelFoto {
+  border-radius: var(--radio);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.titulo {
+  font-size: var(--tam-h2);
+  max-width: 14ch;
+}
+
+.parrafo {
+  color: var(--texto-sobre-claro-tenue);
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.boton {
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radio);
+  background: var(--verde-vitrina);
+  color: var(--nacar);
+  text-decoration: none;
+  font-family: var(--fuente-datos);
+  font-size: var(--tam-dato);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  background-color: var(--verde-humo);
+}
+
+.enlaceSecundario {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 0.25rem;
+  color: var(--texto-sobre-claro);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  font-family: var(--fuente-datos);
+  font-size: var(--tam-dato);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .cierre {
+    grid-template-columns: 1fr;
+  }
+  .panelFoto {
+    aspect-ratio: 4 / 3;
+  }
+}

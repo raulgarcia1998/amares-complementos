@@ -1,0 +1,13 @@
+.bisagra {
+  position: relative;
+  height: clamp(16rem, 42vw, 30rem);
+  overflow: hidden;
+  background: var(--nacar);
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}

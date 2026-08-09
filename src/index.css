@@ -1,0 +1,6 @@
+/* Tipografía autohospedada — sin dependencia de red en producción. */
+@import '@fontsource-variable/fraunces/full.css'; /* incluye opsz, SOFT, WONK, wght */
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/dm-mono/400.css';
+
+@import './estilos/tokens.css';

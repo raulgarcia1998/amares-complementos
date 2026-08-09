@@ -1,0 +1,33 @@
+.logo {
+  width: clamp(9rem, 20vw, 12.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.linea1 {
+  font-family: var(--fuente-display);
+  font-size: 42px;
+  font-variation-settings: 'wght' 600, 'SOFT' 40, 'WONK' 1;
+}
+
+.linea2 {
+  font-family: var(--fuente-datos);
+  font-size: 12.5px;
+}
+
+.logo--oro .linea1,
+.logo--oro .linea2 {
+  fill: var(--oro);
+}
+
+.logo--verde .linea1,
+.logo--verde .linea2 {
+  fill: var(--verde-vitrina);
+}
+
+/* Usado en la nav: blanco puro para que mix-blend-mode: difference
+   invierta correctamente sobre cualquier tramo del viaje de luz. */
+.logo--difference .linea1,
+.logo--difference .linea2 {
+  fill: #fff;
+}

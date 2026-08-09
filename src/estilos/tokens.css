@@ -1,0 +1,120 @@
+/*
+  Tokens de Amares Complementos.
+  Los siete colores están muestreados de las fotografías reales del
+  catálogo (ver plan de diseño), no elegidos de una paleta genérica.
+*/
+
+:root {
+  /* Color — muestreado de imagenes/ */
+  --verde-vitrina: #1e3a36; /* fondo del busto (busto.jpg) */
+  --verde-humo: #0f1f1d; /* fondo casi negro de oro1.jpg */
+  --oro: #c4a05c; /* el metal, presente en las nueve fotos */
+  --luz-oro: #f0dfb4; /* reflejo especular del oro */
+  --nacar: #f0e6e2; /* seda y nácar de luisana / tara-yates */
+  --rosa-polvo: #c9a39b; /* tela de tara-yates */
+  --jade: #7fa69a; /* cabujón verde del collar, turquesa de los anillos */
+
+  /* Texto sobre cada campo, ya resuelto para AA */
+  --texto-sobre-oscuro: var(--nacar);
+  --texto-sobre-oscuro-tenue: color-mix(in srgb, var(--nacar) 70%, transparent);
+  --texto-sobre-claro: var(--verde-vitrina);
+  /* Sólido, no con opacidad: tiene que superar AA tanto sobre nácar
+     como sobre rosa polvo (el fondo más claro de los dos campos
+     claros), y una mezcla transparente falla sobre este último. */
+  --texto-sobre-claro-tenue: #2c3a35;
+
+  /* Tipografía */
+  --fuente-display: 'Fraunces', ui-serif, Georgia, serif;
+  --fuente-texto: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --fuente-datos: 'DM Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --tam-titular: clamp(2.6rem, 7vw, 6.5rem);
+  --tam-h2: clamp(1.8rem, 4vw, 3rem);
+  --tam-cuerpo: 1.0625rem;
+  --tam-dato: 0.75rem;
+
+  /* Ritmo */
+  --medida-max: 62ch;
+  --espacio-seccion: clamp(4rem, 10vw, 8rem);
+  --radio: 0.375rem;
+  --angulo-luz: 18deg;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-cuerpo);
+  line-height: 1.65;
+  color: var(--texto-sobre-claro);
+  background: var(--nacar);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-display);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  max-width: var(--medida-max);
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Ritmo vertical compartido por toda sección de página.
+   Las variantes de color de cada componente NO deben redefinir
+   padding/margin aquí — solo cambiar color-scheme y colores. */
+.seccion {
+  padding-block: var(--espacio-seccion);
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.etiqueta {
+  font-family: var(--fuente-datos);
+  font-size: var(--tam-dato);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Foco de teclado, visible sobre campo oscuro y claro */
+:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

@@ -1,0 +1,16 @@
+.pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  background: var(--nacar);
+  text-align: center;
+}
+
+.nota {
+  font-family: var(--fuente-datos);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--texto-sobre-claro-tenue);
+}

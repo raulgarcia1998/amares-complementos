@@ -1,0 +1,51 @@
+.nav {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  mix-blend-mode: difference;
+}
+
+.marca {
+  display: flex;
+  text-decoration: none;
+  line-height: 0;
+}
+
+.enlaces {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.enlaces a {
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--fuente-datos);
+  font-size: var(--tam-dato);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.enlaces a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 640px) {
+  .marca svg {
+    width: 7rem;
+  }
+  .enlaces {
+    gap: 1rem;
+  }
+  .enlaces a {
+    font-size: 0.65rem;
+  }
+}
