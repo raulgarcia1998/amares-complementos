@@ -1,0 +1,106 @@
+.visor {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+  height: fit-content;
+  max-width: min(92vw, 1400px);
+  max-height: 88vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.visor::backdrop {
+  background: color-mix(in srgb, var(--verde-humo) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Entrada/salida en fundido + escala, sin JavaScript: allow-discrete
+   mantiene el <dialog> pintado (con su último contenido) mientras
+   dura la transición, incluso al cerrarse. */
+.visor,
+.visor::backdrop {
+  transition: opacity 0.35s ease, transform 0.35s ease, overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.visor:not([open]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@starting-style {
+  .visor[open],
+  .visor[open]::backdrop {
+    opacity: 0;
+  }
+
+  .visor[open] {
+    transform: scale(0.96);
+  }
+}
+
+.imagen {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: calc(var(--radio) * 0.6);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+
+.cerrar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--nacar) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--verde-humo) 65%, transparent);
+  backdrop-filter: blur(4px);
+  color: var(--nacar);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cerrar:hover,
+.cerrar:focus-visible {
+  background-color: var(--verde-humo);
+}
+
+.pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  margin: 0;
+}
+
+.nombre {
+  font-family: var(--fuente-display);
+  font-size: 1.2rem;
+  color: var(--nacar);
+}
+
+.material {
+  font-family: var(--fuente-datos);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--nacar) 68%, transparent);
+}
