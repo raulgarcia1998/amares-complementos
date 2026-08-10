@@ -23,6 +23,7 @@ export function ImagenResponsiva({
       height={alto}
       alt={alt}
       className={className}
+      draggable={false}
       loading={prioritaria ? 'eager' : 'lazy'}
       fetchPriority={prioritaria ? 'high' : 'auto'}
       decoding={prioritaria ? 'sync' : 'async'}

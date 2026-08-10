@@ -48,9 +48,17 @@
   transition: transform 0.5s ease;
 }
 
-.marcoFoto:hover .foto,
 .marcoFoto:focus-visible .foto {
   transform: scale(1.035);
+}
+
+/* El hover solo se activa en dispositivos con puntero fino (ratón).
+   En pantallas táctiles, un :hover disparado por el primer toque
+   puede "absorber" ese toque y dejar el clic real para uno segundo. */
+@media (hover: hover) and (pointer: fine) {
+  .marcoFoto:hover .foto {
+    transform: scale(1.035);
+  }
 }
 
 /* Indicio de "ampliar", visible siempre a baja opacidad (también
@@ -71,10 +79,16 @@
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.marcoFoto:hover .lupa,
 .marcoFoto:focus-visible .lupa {
   opacity: 1;
   transform: scale(1.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marcoFoto:hover .lupa {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
 .info {
@@ -85,11 +99,18 @@
   color: inherit;
 }
 
-.info:hover .nombre,
 .info:focus-visible .nombre {
   text-decoration: underline;
   text-decoration-color: var(--oro);
   text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .info:hover .nombre {
+    text-decoration: underline;
+    text-decoration-color: var(--oro);
+    text-underline-offset: 0.25em;
+  }
 }
 
 .nombre {

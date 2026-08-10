@@ -91,6 +91,11 @@ p {
 img {
   display: block;
   max-width: 100%;
+  /* El arrastre nativo de <img> puede tragarse el evento click si el
+     ratón se mueve lo más mínimo entre pulsar y soltar. Ninguna
+     imagen del sitio necesita ser arrastrable. */
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 a {
