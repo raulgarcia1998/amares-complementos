@@ -1,12 +1,11 @@
 import { ImagenResponsiva } from './ImagenResponsiva';
-import { HuecoReservado } from './HuecoReservado';
 import styles from './Historia.module.css';
 
 export function Historia() {
   return (
     <section id="historia" className={`${styles.historia} seccion`} aria-labelledby="titulo-historia">
       <ImagenResponsiva
-        nombreBase="anastasia-anastasia-cTM8psdeOTQ-unsplash"
+        nombreBase="taller2"
         alt=""
         sizes="100vw"
         className={styles.fondo}
@@ -29,7 +28,12 @@ export function Historia() {
             pequeñas. Cuando una pieza se agota, no vuelve igual.
           </p>
         </div>
-        <HuecoReservado />
+        <ImagenResponsiva
+          nombreBase="taller"
+          alt="Un joyero suelda con soplete una pieza de latón sujeta con pinzas, sobre un banco de trabajo lleno de herramientas"
+          sizes="(max-width: 780px) 100vw, 45vw"
+          className={styles.foto}
+        />
       </div>
     </section>
   );
