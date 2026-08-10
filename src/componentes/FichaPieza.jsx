@@ -1,12 +1,20 @@
 import { track } from '@vercel/analytics/react';
 import { ImagenResponsiva } from './ImagenResponsiva';
+import { useAlEntrarEnVista } from '../hooks/useAlEntrarEnVista';
 import styles from './FichaPieza.module.css';
 
-export function FichaPieza({ pieza }) {
+export function FichaPieza({ pieza, indice = 0 }) {
   const apaisada = pieza.orientacion === 'apaisada';
+  const [ref, visible] = useAlEntrarEnVista();
 
   return (
-    <li className={`${styles.item} ${apaisada ? styles['item--apaisada'] : ''}`}>
+    <li
+      ref={ref}
+      className={`${styles.item} ${apaisada ? styles['item--apaisada'] : ''} ${
+        visible ? styles['item--visible'] : ''
+      }`}
+      style={{ transitionDelay: `${Math.min(indice, 5) * 80}ms` }}
+    >
       <a
         className={styles.ficha}
         href="#hablar"

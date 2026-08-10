@@ -10,8 +10,8 @@ export function Catalogo() {
         Cada pieza, a mano
       </h2>
       <ul className={styles.rejilla}>
-        {piezas.map((pieza) => (
-          <FichaPieza key={pieza.id} pieza={pieza} />
+        {piezas.map((pieza, indice) => (
+          <FichaPieza key={pieza.id} pieza={pieza} indice={indice} />
         ))}
       </ul>
     </section>
